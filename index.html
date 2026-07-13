@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishal Kumar — Full Stack Developer</title>
+<meta name="description" content="Portfolio of Vishal Kumar, Full Stack Developer at Velocis Systems Private Limited.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F7FA;
+    --panel:#FFFFFF;
+    --ink:#1B2430;
+    --ink-soft:#5B6572;
+    --gold:#B9791F;
+    --teal:#1E7F76;
+    --rose:#B84B63;
+    --lineno:#AEB6C0;
+    --border:#E2E6EC;
+    --tabbar:#EBEEF2;
+    --radius:6px;
+    --mono:'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --sans:'Inter', system-ui, sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+
+  ::selection{background:#FCE8C7; color:var(--ink);}
+
+  /* ---------- Tab bar / nav ---------- */
+  .tabbar{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:flex-end;
+    background:var(--tabbar);
+    border-bottom:1px solid var(--border);
+    padding:0 12px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .tabbar::-webkit-scrollbar{display:none;}
+  .tabbar .brand{
+    display:flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-weight:600; font-size:13px;
+    color:var(--ink-soft);
+    padding:12px 14px 12px 4px;
+    white-space:nowrap;
+  }
+  .tabbar .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--rose);}
+  .tab{
+    font-family:var(--mono); font-size:13px;
+    background:transparent; border:none; cursor:pointer;
+    color:var(--ink-soft);
+    padding:12px 16px 10px;
+    border-top:2px solid transparent;
+    white-space:nowrap;
+    transition:color .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .tab:hover{color:var(--ink);}
+  .tab.active{
+    background:var(--panel);
+    color:var(--ink);
+    border-top:2px solid var(--gold);
+    border-left:1px solid var(--border);
+    border-right:1px solid var(--border);
+    border-radius:4px 4px 0 0;
+  }
+
+  /* ---------- Layout / gutter ---------- */
+  main{
+    max-width:860px;
+    margin:0 auto;
+    padding:76px 24px 40px 64px;
+    counter-reset:line;
+  }
+  .line{
+    position:relative;
+    margin:0 0 14px 0;
+  }
+  .line::before{
+    counter-increment:line;
+    content:counter(line);
+    position:absolute;
+    left:-42px;
+    top:0.15em;
+    width:32px;
+    text-align:right;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--lineno);
+    user-select:none;
+  }
+  @media (max-width:700px){
+    main{padding-left:44px;}
+    .line::before{left:-30px; width:22px; font-size:10px;}
+  }
+
+  section{padding-top:36px; scroll-margin-top:80px;}
+  section:first-of-type{padding-top:0;}
+
+  .kw{color:var(--gold); font-family:var(--mono); font-weight:600;}
+  .str{color:var(--teal); font-family:var(--mono);}
+  .cmt{color:var(--ink-soft); font-family:var(--mono); font-style:italic;}
+  .punc{color:var(--ink-soft); font-family:var(--mono);}
+
+  h1,h2,h3{font-family:var(--mono); margin:0; letter-spacing:-0.01em;}
+
+  /* ---------- Hero ---------- */
+  .hero-name{
+    font-size:clamp(32px,6vw,52px);
+    font-weight:700;
+    margin-bottom:4px;
+  }
+  .hero-role{
+    font-family:var(--mono);
+    font-size:clamp(15px,2.4vw,18px);
+    color:var(--teal);
+    min-height:1.4em;
+  }
+  .hero-role .cursor{
+    display:inline-block; width:9px; height:1.05em; background:var(--gold);
+    vertical-align:text-bottom; margin-left:2px;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  .hero-desc{max-width:560px; color:var(--ink-soft); font-size:16px;}
+  .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;}
+  .btn{
+    font-family:var(--mono); font-size:13px; font-weight:600;
+    padding:10px 18px; border-radius:var(--radius);
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    border:1px solid transparent; transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--ink); color:#fff;}
+  .btn-primary:hover{box-shadow:0 4px 14px rgba(27,36,48,.25);}
+  .btn-outline{border-color:var(--border); color:var(--ink); background:var(--panel);}
+  .btn-outline:hover{border-color:var(--gold);}
+
+  .avatar{
+    width:88px; height:88px; border-radius:12px; object-fit:cover;
+    border:1px solid var(--border);
+    float:right;
+    margin-left:16px;
+  }
+
+  /* ---------- Section headers ---------- */
+  .sec-head{
+    display:flex; align-items:baseline; gap:10px; margin-bottom:18px;
+  }
+  .sec-head h2{font-size:22px;}
+  .sec-head .path{font-family:var(--mono); font-size:12px; color:var(--lineno);}
+
+  /* ---------- About ---------- */
+  .about-text{color:var(--ink);}
+
+  /* ---------- Skills as object literal ---------- */
+  .code-block{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:18px 20px;
+    font-family:var(--mono);
+    font-size:13.5px;
+    overflow-x:auto;
+  }
+  .skill-row{margin:2px 0;}
+  .skill-row .key{color:var(--gold);}
+  .skill-tag{color:var(--teal);}
+
+  /* ---------- Projects ---------- */
+  .proj-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:640px){.proj-grid{grid-template-columns:1fr;}}
+  .proj-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:16px 18px;
+    display:flex; flex-direction:column; gap:8px;
+    text-decoration:none; color:var(--ink);
+    transition:border-color .15s ease, transform .12s ease;
+  }
+  .proj-card:hover{border-color:var(--gold); transform:translateY(-2px);}
+  .proj-title{display:flex; align-items:center; gap:8px; font-family:var(--mono); font-weight:600; font-size:14.5px;}
+  .file-dot{width:8px; height:8px; border-radius:2px; background:var(--teal); flex:none;}
+  .proj-desc{font-size:13.5px; color:var(--ink-soft); flex:1;}
+  .proj-tech{font-family:var(--mono); font-size:11px; color:var(--gold);}
+
+  /* ---------- Experience ---------- */
+  .job{border-left:2px solid var(--border); padding-left:16px; margin-bottom:22px;}
+  .job.current{border-left-color:var(--teal);}
+  .job-role{font-family:var(--mono); font-weight:600; font-size:15px;}
+  .job-org{color:var(--teal); font-size:14px;}
+  .job-meta{font-family:var(--mono); font-size:12px; color:var(--lineno);}
+
+  /* ---------- Contact ---------- */
+  .contact-grid{display:flex; flex-wrap:wrap; gap:10px;}
+  .contact-link{
+    display:flex; align-items:center; gap:8px;
+    border:1px solid var(--border); background:var(--panel);
+    border-radius:var(--radius); padding:10px 14px;
+    text-decoration:none; color:var(--ink); font-size:13.5px;
+    transition:border-color .15s ease;
+  }
+  .contact-link:hover{border-color:var(--gold);}
+
+  footer{
+    max-width:860px; margin:0 auto; padding:24px 24px 60px 64px;
+    font-family:var(--mono); font-size:12px; color:var(--lineno);
+  }
+  @media (max-width:700px){footer{padding-left:44px;}}
+
+  /* ---------- Minimap ---------- */
+  .minimap{
+    position:fixed; right:10px; top:90px; bottom:20px; width:10px;
+    display:flex; flex-direction:column; gap:3px; z-index:90;
+  }
+  .minimap .seg{flex:1; background:var(--border); border-radius:2px; position:relative; overflow:hidden;}
+  .minimap .seg.active .fill{position:absolute; inset:0; background:var(--gold); opacity:.55;}
+  @media (max-width:900px){.minimap{display:none;}}
+</style>
+</head>
+<body>
+
+<nav class="tabbar" id="tabbar">
+  <div class="brand"><span class="dot"></span>vishal-kumar.dev</div>
+  <button class="tab active" data-target="about">about.js</button>
+  <button class="tab" data-target="skills">skills.js</button>
+  <button class="tab" data-target="projects">projects.js</button>
+  <button class="tab" data-target="experience">experience.js</button>
+  <button class="tab" data-target="contact">contact.js</button>
+</nav>
+
+<div class="minimap" id="minimap"></div>
+
+<main>
+
+  <section id="about">
+    <img class="avatar" src="https://avatars.githubusercontent.com/u/54321306?v=4" alt="Vishal Kumar avatar">
+
+    <div class="line">
+      <span class="kw">const</span> <span class="punc">developer</span> <span class="punc">=</span> <span class="cmt">{}</span>
+    </div>
+    <div class="line hero-name">Vishal Kumar</div>
+    <div class="line hero-role"><span id="roleText">Full Stack Developer</span><span class="cursor"></span></div>
+    <div class="line hero-desc">
+      Software Developer at Velocis Systems Private Limited, building web
+      applications end to end &mdash; from Java and PHP backends to React
+      front ends. I like turning complicated problems into simple, clean
+      interfaces.
+    </div>
+    <div class="line hero-actions">
+      <a class="btn btn-primary" href="#projects">View projects</a>
+      <a class="btn btn-outline" href="#contact">Get in touch</a>
+      <a class="btn btn-outline" href="https://github.com/vishalkumar51095/vishalkumar51095/blob/main/VishalKumarResume.pdf" target="_blank" rel="noopener">Resume</a>
+    </div>
+
+    <div class="line" style="margin-top:28px;">
+      <div class="sec-head"><h2>About</h2><span class="path">// who-i-am</span></div>
+    </div>
+    <div class="line about-text">
+      I'm a full stack developer from New Delhi, India, currently working in
+      Java at Velocis Systems Private Limited, and previously a Software
+      Developer at ShramIN Connect Private Limited. I enjoy taking on complex
+      problems and turning them into simple, well-designed interfaces &mdash;
+      across HTML, CSS, JavaScript, PHP, Python, and a few other frameworks
+      along the way.
+    </div>
+    <div class="line about-text">
+      Outside of shipping code, I spend time exploring new tools, reading up
+      on full stack patterns, and occasionally gaming to unwind.
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="line"><div class="sec-head"><h2>Skills</h2><span class="path">// stack.js</span></div></div>
+    <div class="line">
+      <div class="code-block">
+<span class="kw">const</span> stack = {<br>
+&nbsp;&nbsp;<span class="skill-row"><span class="key">frontend</span>: [<span class="skill-tag">"HTML5"</span>, <span class="skill-tag">"CSS3"</span>, <span class="skill-tag">"JavaScript"</span>, <span class="skill-tag">"TypeScript"</span>, <span class="skill-tag">"React"</span>, <span class="skill-tag">"Bootstrap"</span>, <span class="skill-tag">"jQuery"</span>],</span><br>
+&nbsp;&nbsp;<span class="skill-row"><span class="key">backend</span>: [<span class="skill-tag">"Java"</span>, <span class="skill-tag">"PHP"</span>, <span class="skill-tag">"Python"</span>, <span class="skill-tag">"Flask"</span>, <span class="skill-tag">"Django"</span>],</span><br>
+&nbsp;&nbsp;<span class="skill-row"><span class="key">databases</span>: [<span class="skill-tag">"MongoDB"</span>, <span class="skill-tag">"MySQL"</span>, <span class="skill-tag">"SQLite"</span>],</span><br>
+&nbsp;&nbsp;<span class="skill-row"><span class="key">tools</span>: [<span class="skill-tag">"Git"</span>, <span class="skill-tag">"VS Code"</span>, <span class="skill-tag">"Figma"</span>, <span class="skill-tag">"Linux"</span>, <span class="skill-tag">"Shell"</span>]</span><br>
+};
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="line"><div class="sec-head"><h2>Projects</h2><span class="path">// featured-repos</span></div></div>
+    <div class="line">
+      <div class="proj-grid">
+
+        <a class="proj-card" href="https://github.com/vishalkumar51095/Library-Management-System" target="_blank" rel="noopener">
+          <div class="proj-title"><span class="file-dot"></span>Library-Management-System</div>
+          <div class="proj-desc">A system for managing library records &mdash; books, members, and lending &mdash; built in Java.</div>
+          <div class="proj-tech">Java</div>
+        </a>
+
+        <a class="proj-card" href="https://github.com/vishalkumar51095/Online-Shopping-Project" target="_blank" rel="noopener">
+          <div class="proj-title"><span class="file-dot"></span>Online-Shopping-Project</div>
+          <div class="proj-desc">An online shopping application covering catalog browsing and order flow.</div>
+          <div class="proj-tech">Java</div>
+        </a>
+
+        <a class="proj-card" href="https://github.com/vishalkumar51095/Multi-Threading" target="_blank" rel="noopener">
+          <div class="proj-title"><span class="file-dot"></span>Multi-Threading</div>
+          <div class="proj-desc">Hands-on exploration of Java's concurrency model and multithreading patterns.</div>
+          <div class="proj-tech">Java</div>
+        </a>
+
+        <a class="proj-card" href="https://github.com/vishalkumar51095/thymeleafpractical" target="_blank" rel="noopener">
+          <div class="proj-title"><span class="file-dot"></span>thymeleafpractical</div>
+          <div class="proj-desc">Server-side templating practice using Java and Thymeleaf.</div>
+          <div class="proj-tech">Java</div>
+        </a>
+
+        <a class="proj-card" href="https://github.com/vishalkumar51095/vsjspring" target="_blank" rel="noopener">
+          <div class="proj-title"><span class="file-dot"></span>vsjspring</div>
+          <div class="proj-desc">A Spring-based web project pairing HTML front ends with a Java backend.</div>
+          <div class="proj-tech">HTML &middot; Java</div>
+        </a>
+
+        <a class="proj-card" href="https://vishalkumar51095.github.io/Portfolio-Website/" target="_blank" rel="noopener">
+          <div class="proj-title"><span class="file-dot"></span>Portfolio-Website</div>
+          <div class="proj-desc">A living archive of additional projects, updated as new work ships.</div>
+          <div class="proj-tech">HTML &middot; CSS &middot; JS</div>
+        </a>
+
+      </div>
+    </div>
+    <div class="line" style="margin-top:6px;">
+      <a class="btn btn-outline" href="https://github.com/vishalkumar51095?tab=repositories" target="_blank" rel="noopener">See all repositories &rarr;</a>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="line"><div class="sec-head"><h2>Experience</h2><span class="path">// career.log</span></div></div>
+
+    <div class="line job current">
+      <div class="job-role">Software Developer</div>
+      <div class="job-org">Velocis Systems Private Limited</div>
+      <div class="job-meta">Current</div>
+    </div>
+
+    <div class="line job">
+      <div class="job-role">Software Developer</div>
+      <div class="job-org">ShramIN Connect Private Limited</div>
+      <div class="job-meta">Previous</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="line"><div class="sec-head"><h2>Contact</h2><span class="path">// reach-out</span></div></div>
+    <div class="line about-text">Happy to talk about full stack work, collaboration, or anything code. Best reached by email.</div>
+    <div class="line">
+      <div class="contact-grid">
+        <a class="contact-link" href="mailto:vishalkumar51095@gmail.com">Email</a>
+        <a class="contact-link" href="https://github.com/vishalkumar51095" target="_blank" rel="noopener">GitHub</a>
+        <a class="contact-link" href="https://www.linkedin.com/in/vishalkumar51095" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="contact-link" href="https://twitter.com/vishalkumar51095" target="_blank" rel="noopener">Twitter</a>
+        <a class="contact-link" href="https://www.instagram.com/vishalkumar51095/" target="_blank" rel="noopener">Instagram</a>
+        <a class="contact-link" href="https://codepen.io/vishalkumar51095" target="_blank" rel="noopener">CodePen</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; <span id="year"></span> Vishal Kumar &mdash; built with HTML, CSS &amp; JS.
+</footer>
+
+<script>
+  // Tab navigation + active state on scroll
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var sections = tabs.map(function(t){ return document.getElementById(t.dataset.target); });
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var el = document.getElementById(tab.dataset.target);
+      if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+
+  function setActiveTab(){
+    var scrollPos = window.scrollY + 120;
+    var current = sections[0];
+    sections.forEach(function(sec){
+      if(sec && sec.offsetTop <= scrollPos){ current = sec; }
+    });
+    tabs.forEach(function(t){
+      t.classList.toggle('active', current && t.dataset.target === current.id);
+    });
+  }
+
+  // Minimap build
+  var minimap = document.getElementById('minimap');
+  sections.forEach(function(sec){
+    var seg = document.createElement('div');
+    seg.className = 'seg';
+    seg.dataset.id = sec.id;
+    var fill = document.createElement('div');
+    fill.className = 'fill';
+    seg.appendChild(fill);
+    seg.addEventListener('click', function(){ sec.scrollIntoView({behavior:'smooth'}); });
+    minimap.appendChild(seg);
+  });
+  var segs = Array.prototype.slice.call(minimap.querySelectorAll('.seg'));
+
+  function setActiveSeg(){
+    var scrollPos = window.scrollY + 120;
+    var current = sections[0];
+    sections.forEach(function(sec){
+      if(sec && sec.offsetTop <= scrollPos){ current = sec; }
+    });
+    segs.forEach(function(s){
+      s.classList.toggle('active', current && s.dataset.id === current.id);
+    });
+  }
+
+  window.addEventListener('scroll', function(){
+    setActiveTab();
+    setActiveSeg();
+  }, {passive:true});
+  setActiveTab();
+  setActiveSeg();
+
+  // Typing role rotation
+  var roles = ['Full Stack Developer', 'Java Backend Engineer', 'React & JavaScript Developer'];
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var roleEl = document.getElementById('roleText');
+
+  if(!reduceMotion){
+    var ri = 0, ci = 0, deleting = false;
+
+    function tick(){
+      var word = roles[ri];
+      if(!deleting){
+        ci++;
+        roleEl.textContent = word.slice(0, ci);
+        if(ci === word.length){ deleting = true; setTimeout(tick, 1400); return; }
+      } else {
+        ci--;
+        roleEl.textContent = word.slice(0, ci);
+        if(ci === 0){ deleting = false; ri = (ri+1) % roles.length; }
+      }
+      setTimeout(tick, deleting ? 35 : 65);
+    }
+    setTimeout(tick, 900);
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
